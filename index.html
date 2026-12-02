@@ -82,6 +82,16 @@ footer .wrap{display:flex;gap:24px 48px;flex-wrap:wrap;justify-content:space-bet
 footer a{font-weight:800}
 .note{font-size:13px;color:var(--soft);margin-top:10px}
 [hidden]{display:none!important}
+.fullgal{columns:3 260px;column-gap:14px}
+.fullgal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:zoom-in;background:var(--line);break-inside:avoid}
+.fullgal img{display:block;width:100%;height:auto}
+.fullgal button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+#lb::backdrop{background:rgba(10,20,16,.92)}
+#lb[open]{display:flex;align-items:center;justify-content:center}
+#lbimg{max-width:92vw;max-height:86vh;border-radius:12px;object-fit:contain}
+.lbb{position:fixed;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,246,229,.92);color:#1B2A2F;font:700 30px/1 Fredoka,sans-serif;cursor:pointer}
+.lbclose{top:16px;right:16px}.lbprev{left:12px;top:50%;transform:translateY(-50%)}.lbnext{right:12px;top:50%;transform:translateY(-50%)}
 .svc:has(> .ph[hidden]){grid-template-columns:minmax(0,1fr) auto}
 .about .wrap:has(> .ph[hidden]){grid-template-columns:minmax(0,1fr)}
 @media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.svc{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.svc .book{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}}
@@ -98,6 +108,7 @@ footer a{font-weight:800}
 <div class="navlinks">
 <a href="#home" data-tab="home">Home</a>
 <a href="#daycare" data-tab="daycare">Mobile Doggy Daycare</a>
+<a href="#gallery" data-tab="gallery">Gallery</a>
 <a href="#contact">Contact</a>
 </div>
 </div>
@@ -178,6 +189,7 @@ footer a{font-weight:800}
 <h2>From the trail</h2>
 <p class="sub">Happy pups, muddy paws and mountain views.</p>
 <div class="gallery" id="gallery"></div>
+<p style="margin-top:24px"><a class="btn ghost" href="#gallery">See all photos</a></p>
 </div>
 </section>
 </section>
@@ -223,7 +235,25 @@ footer a{font-weight:800}
 </div>
 </section>
 </section>
+<!-- ============ GALLERY ============ -->
+<section id="view-gallery" hidden>
+<header class="band hero">
+<div class="wrap" style="display:block">
+<h1>Gallery</h1>
+<p class="lead">Trail days, creek splashes, couch cuddles and plenty of happy pups. Tap any photo to see it bigger.</p>
+</div>
+</header>
+<section class="band" style="padding-top:8px">
+<div class="wrap"><div class="fullgal" id="fullgal"></div></div>
+</section>
+</section>
 </main>
+<dialog id="lb" aria-label="Photo viewer">
+<img id="lbimg" alt="">
+<button class="lbb lbclose" id="lbclose" aria-label="Close">&#215;</button>
+<button class="lbb lbprev" id="lbprev" aria-label="Previous photo">&#8249;</button>
+<button class="lbb lbnext" id="lbnext" aria-label="Next photo">&#8250;</button>
+</dialog>
 
 <footer class="band green" id="contact">
 <div class="wrap">
@@ -247,14 +277,18 @@ footer a{font-weight:800}
 <script>
 {
 /* ===== EASY EDITS =====
-   PHOTOS: once the site is hosted, upload your photos to a "photos" folder
-   and put each file name here, e.g. hero:"photos/trail.jpg". Leave "" for an empty box. */
+   PHOTO_DIR: the folder your photos live in on GitHub ("photos/").
+   If you uploaded them loose (not in a folder), change it to "".
+   PHOTOS: which photo goes in each spot. Leave "" for an empty spot.
+   ALL_PHOTOS: every photo on the Gallery page, in order. Add or remove names freely. */
+const PHOTO_DIR = "photos/";
 const PHOTOS = {
-  jaren: "",
-  daycare4: "",
-  quick: "",
-  gallery: ["", "", "", "", "", ""]
+  jaren: "gallery28.jpg",
+  daycare4: "daycare4.jpg",
+  quick: "gallery3.jpg",
+  gallery: ["bowie1.jpg", "gallery13.jpg", "gallery31.jpg", "gallery32.jpg", "gallery17.jpg", "gallery6.jpg"]
 };
+const ALL_PHOTOS = ["bowie1","gallery13","gallery31","gallery32","gallery35","gallery17","gallery6","gallery1","gallery10","daycare4","gallery30","gallery23","gallery28","gallery20","gallery26","gallery36","gallery11","gallery8","gallery7","gallery16","gallery27","gallery2","gallery3","gallery18","gallery14","gallery5","gallery15","gallery21","gallery4","gallery9","gallery12","gallery19","gallery22","gallery24","gallery29","gallery33","gallery34"].map(n => n + ".jpg");
 const EMAIL = "info@doggoneadventuresavl.com";
 const PHONE = "";            // e.g. "(828) 555-1234"
 const BOOKING_LINK = "";     // paste a booking page link (Square, Calendly\u2026) to use it on every Book button
@@ -296,7 +330,8 @@ const store = {get:k => {try {return localStorage.getItem("dga-" + k)} catch(e) 
 const LIVE = /(^|\.)doggoneadventuresavl\.com$|\.github\.io$/.test(location.hostname);
 const srcFor = slot => {
   const m = slot.match(/^gallery(\d)$/);
-  return (m ? PHOTOS.gallery[+m[1]] : PHOTOS[slot]) || (LIVE ? "" : store.get(slot)) || "";
+  const name = m ? PHOTOS.gallery[+m[1]] : PHOTOS[slot];
+  return (name ? PHOTO_DIR + name : "") || (LIVE ? "" : store.get(slot)) || "";
 };
 const paint = el => {
   const src = srcFor(el.dataset.slot);
@@ -341,13 +376,27 @@ picker.addEventListener("change", () => {
   img.src = url;
 });
 
-const views = {home: document.getElementById("view-home"), daycare: document.getElementById("view-daycare")};
+const fg = document.getElementById("fullgal");
+fg.innerHTML = ALL_PHOTOS.map((n, i) => `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(PHOTO_DIR + n)}" alt="Doggone Adventures photo ${i + 1}" loading="lazy"></button>`).join("");
+const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg");
+let cur = 0;
+const show = i => { cur = (i + ALL_PHOTOS.length) % ALL_PHOTOS.length; lbimg.src = PHOTO_DIR + ALL_PHOTOS[cur]; lbimg.alt = "Photo " + (cur + 1) + " of " + ALL_PHOTOS.length; };
+fg.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; show(+b.dataset.i); try { lb.showModal(); } catch (err) { lb.setAttribute("open", ""); } });
+document.getElementById("lbclose").addEventListener("click", () => lb.close());
+document.getElementById("lbprev").addEventListener("click", () => show(cur - 1));
+document.getElementById("lbnext").addEventListener("click", () => show(cur + 1));
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+
+const views = {home: document.getElementById("view-home"), daycare: document.getElementById("view-daycare"), gallery: document.getElementById("view-gallery")};
+let lastView = "home";
 const route = () => {
   const h = location.hash.slice(1);
-  const v = h === "daycare" ? "daycare" : (h === "contact" && views.home.hidden ? "daycare" : "home");
+  const v = views[h] ? h : (h === "contact" ? lastView : "home");
+  lastView = v;
   for (const k in views) views[k].hidden = k !== v;
   document.querySelectorAll("[data-tab]").forEach(a => { if (a.dataset.tab === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  if (h === "daycare" || h === "home" || !h) window.scrollTo(0, 0);
+  if (views[h] || !h) window.scrollTo(0, 0);
   else { const t = document.getElementById(h); if (t) t.scrollIntoView(); }
 };
 window.addEventListener("hashchange", route);
