@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doggone Adventures</title>
+<title>Doggone Adventures | Mobile Dog Daycare &amp; Dog Hiking in Hendersonville &amp; Asheville, NC</title>
+<meta name="description" content="Mobile dog daycare and dog hiking in Hendersonville and south Asheville, NC. Home pickup, 4 hours of trail hikes and off-leash play, small packs of 6, plus vet and grooming rides.">
+<link rel="canonical" href="https://doggoneadventuresavl.com/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doggone Adventures">
+<meta property="og:title" content="Doggone Adventures | Mobile Dog Daycare in Hendersonville &amp; Asheville">
+<meta property="og:description" content="Mobile dog daycare and dog hiking in Hendersonville and south Asheville, NC. Home pickup, 4 hours of trail hikes and off-leash play, small packs of 6, plus vet and grooming rides.">
+<meta property="og:url" content="https://doggoneadventuresavl.com/">
+<meta property="og:image" content="https://doggoneadventuresavl.com/gallery28.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="US-NC">
+<meta name="geo.placename" content="Hendersonville">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Doggone Adventures LLC","alternateName":"Doggone Adventures","description":"Mobile dog daycare and dog hiking service in Hendersonville and south Asheville, NC. Home pickup, 4 hours of trail hiking and off-leash play in small groups of up to 6 dogs, plus vet and grooming rides.","url":"https://doggoneadventuresavl.com/","logo":"https://doggoneadventuresavl.com/apple-touch-icon.png","image":"https://doggoneadventuresavl.com/gallery28.jpg","telephone":"+1-828-798-9884","email":"info@doggoneadventuresavl.com","priceRange":"$25-$75","address":{"@type":"PostalAddress","addressLocality":"Hendersonville","addressRegion":"NC","postalCode":"28791","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Hendersonville, NC"},{"@type":"City","name":"Asheville, NC"},{"@type":"City","name":"Fletcher, NC"},{"@type":"City","name":"Arden, NC"},{"@type":"City","name":"Mills River, NC"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"17:00"}],"sameAs":["https://wagwalking.com/walker-profile/JAREN93642"],"makesOffer":[{"@type":"Offer","name":"Mobile Doggy Daycare (4 hours of hiking and play)","price":"75","priceCurrency":"USD"},{"@type":"Offer","name":"Adventure 6-Pack (buy 5, get 1 free)","price":"375","priceCurrency":"USD"},{"@type":"Offer","name":"Vet Visit Ride","price":"35","priceCurrency":"USD"},{"@type":"Offer","name":"Grooming Ride (per ride)","price":"25","priceCurrency":"USD"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -152,7 +165,7 @@ footer a{font-weight:800}
 <div class="wrap">
 <div>
 <h1>Your dog&#8217;s ride to adventure</h1>
-<p class="lead">We pick your pup up at home, head for the Blue Ridge trails and creeks, and bring them back happy, muddy-pawed and ready for a nap.</p>
+<p class="lead">Mobile dog daycare and dog hiking for Hendersonville and south Asheville, NC. We pick your pup up at home, head for the Blue Ridge trails and creeks, and bring them back happy, muddy-pawed and ready for a nap.</p>
 <div class="ctas">
 <a class="btn primary" href="#daycare">See adventures &amp; prices</a>
 <a class="btn ghost" href="#contact">Ask a question</a>
@@ -429,7 +442,7 @@ picker.addEventListener("change", () => {
 });
 
 const fg = document.getElementById("fullgal");
-fg.innerHTML = ALL_PHOTOS.map((n, i) => `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(PHOTO_DIR + n)}" alt="Doggone Adventures photo ${i + 1}" loading="lazy"></button>`).join("");
+fg.innerHTML = ALL_PHOTOS.map((n, i) => `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(PHOTO_DIR + n)}" alt="Dog hiking and daycare adventure near Asheville NC, photo ${i + 1}" loading="lazy"></button>`).join("");
 const lb = document.getElementById("lb"), lbimg = document.getElementById("lbimg");
 let cur = 0;
 const show = i => { cur = (i + ALL_PHOTOS.length) % ALL_PHOTOS.length; lbimg.src = PHOTO_DIR + ALL_PHOTOS[cur]; lbimg.alt = "Photo " + (cur + 1) + " of " + ALL_PHOTOS.length; };
