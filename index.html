@@ -270,7 +270,8 @@ footer a{font-weight:800}
 <li>Creek splash stops run May&#8211;September. Ask about the leptospirosis vaccine.</li>
 <li>Very hot or stormy days may be moved to early-morning or fenced-area play.</li>
 <li>The second-dog discount applies to dogs from the same household on the same trip.</li>
-<li>Serving Hendersonville and south Asheville. Ask if you&#8217;re just outside the area.</li>
+<li>Pickups in Hendersonville and south Asheville only. Ask if you&#8217;re just outside the area.</li>
+<li>Quick Trips: the vet or groomer must be within 10 miles of your home. Longer trips are $2 per mile each way and depend on availability.</li>
 <li>Every dog rides secured in the van and wears a Doggone tag with our phone number on the trail, just in case.</li>
 </ul>
 </div>
@@ -341,9 +342,12 @@ const SERVICES = [
   {slot:"pack6", name:"Adventure 6-Pack: Buy 5, Get 1 Free", hrs:"6 Mobile Doggy Daycare adventures", price:375, second:"Just $62.50 per adventure",
    text:"Our best deal for regulars. Pay for five 4-hour adventures and your pup gets a sixth one free.",
    perks:["Paid up front at purchase","Use all 6 adventures within 3 months of purchase","One pack per dog; adventures can't be shared between dogs","Second dog from the same household: $15 off each adventure still applies"]},
-  {slot:"quick", name:"Quick Trips", hrs:"1 hour", price:35, second:"",
-   text:"Busy day? We\u2019ll get your pup to the vet or groomer on time and bring them home, with a little extra fun along the way.",
-   perks:["Vet & grooming rides","On-time, low-stress transport","Door-to-door"]}
+  {slot:"quick", name:"Quick Trips: Vet Visit Ride", hrs:"Round trip, up to 30 min wait included", price:35, second:"+$10 per extra 15 min",
+   text:"We pick your pup up, take them to the vet, stay with them through the visit, and bring them home. Up to 30 minutes of waiting is included; after that it's $10 for each extra 15 minutes.",
+   perks:["Door-to-door, on time","We stay with your dog in the waiting room","Notes from the visit texted to you","Vet within 10 miles of your home; farther trips $2/mile each way, if available"]},
+  {slot:"groom", name:"Quick Trips: Grooming Ride", hrs:"Drop-off and pickup are separate rides", price:25, second:"per ride",
+   text:"We drop your pup off at the groomer and come back when they're ready, so you don't pay for wait time. Need just one way? Book a single ride.",
+   perks:["$25 each way, $50 round trip","No wait fees","Groomer within 10 miles of your home; farther trips $2/mile each way, if available"]}
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
