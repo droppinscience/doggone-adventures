@@ -300,7 +300,7 @@ const PHOTOS = {
 };
 const ALL_PHOTOS = ["bowie1","gallery13","gallery31","gallery32","gallery35","gallery17","gallery6","gallery1","gallery10","daycare4","gallery30","gallery23","gallery28","gallery20","gallery26","gallery36","gallery11","gallery8","gallery7","gallery16","gallery27","gallery2","gallery3","gallery18","gallery14","gallery5","gallery15","gallery21","gallery4","gallery9","gallery12","gallery19","gallery22","gallery24","gallery29","gallery33","gallery34"].map(n => n + ".jpg");
 const EMAIL = "info@doggoneadventuresavl.com";
-const PHONE = "";            // e.g. "(828) 555-1234"
+const PHONE = "(828) 798-9884";   // texts only, e.g. "(828) 555-1234"
 const BOOKING_LINK = "";     // paste a booking page link (Square, Calendly\u2026) to use it on every Book button
 
 const SERVICES = [
@@ -332,7 +332,11 @@ document.getElementById("gallery").innerHTML = PHOTOS.gallery.map((_, i) =>
 
 const mail = document.getElementById("mail");
 mail.href = "mailto:" + EMAIL; mail.textContent = EMAIL;
-if (PHONE) { const p = document.getElementById("phoneline"); p.hidden = false; p.textContent = "Call or text: " + PHONE; }
+if (PHONE) {
+  const p = document.getElementById("phoneline"); p.hidden = false;
+  const a = document.createElement("a"); a.href = "sms:" + PHONE.replace(/[^0-9+]/g, ""); a.textContent = PHONE;
+  p.append("Text only: ", a);
+}
 
 const store = {get:k => {try {return localStorage.getItem("dga-" + k)} catch(e) {return null}},
                set:(k,v) => {try {localStorage.setItem("dga-" + k, v)} catch(e) {}}};
